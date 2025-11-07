@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "8000:8000"
+    networks:
+      - micro-net
+
+  password-service:
+    build: ./password-service
+    ports:
+      - "8001:8001"
+    networks:
+      - micro-net
+    depends_on:
+      - auth-service
+
+networks:
+  micro-net:
+    driver: bridge
