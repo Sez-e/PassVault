@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+  web:
+    image: password-app-web
+    ports:
+      - "8000:80"
+    networks:
+      - micro-net
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 128M
+
+  auth-service:
+    image: password-app-auth
+    networks:
+      - micro-net
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 256M
+
+  password-service:
+    image: password-app-password
+    networks:
+      - micro-net
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 256M
+
+networks:
+  micro-net:
+    driver: overlay
